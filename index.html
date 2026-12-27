@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar System Explorer for Kids</title>
+    <meta name="description" content="A crisp observatory guide to our Solar System for kids, featuring slow orbital CSS rings, planet facts, and a live weight-on-planets calculator. Credited equally to CMR School, Kundapally and Powered by Oroindia.com." />
+    <meta property="og:title" content="Solar System Explorer for Kids" />
+    <meta property="og:description" content="Explore the eight planets, watch slow orbital CSS rings, and calculate your weight on every world." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">Solar System Explorer</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+          <a href="planets.html" class="nav-link">Planets</a>
+          <a href="calculator.html" class="nav-link">Calculator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-action">
+          <a href="calculator.html" class="btn btn-brass btn-sm">Weight Calculator</a>
+        </div>
+        <button type="button" class="mobile-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav-panel" data-mobile-nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link is-active" aria-current="page">Home</a></li>
+          <li><a href="planets.html" class="mobile-nav-link">Planets</a></li>
+          <li><a href="calculator.html" class="mobile-nav-link">Weight Calculator</a></li>
+          <li><a href="about.html" class="mobile-nav-link">About &amp; Credits</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Observatory Edition for Young Explorers</span>
+            <h1>Step inside our Solar System and watch the planets glide in orbit.</h1>
+            <p class="lead">
+              A clear, hands-on space guide built for curious kids. Click any moving planet on the observatory dial, compare rocky worlds with giant gas planets, and find out how much you would weigh across space.
+            </p>
+            <div class="hero-actions">
+              <a href="planets.html" class="btn btn-primary">Explore the Planets</a>
+              <a href="calculator.html" class="btn btn-outline">Calculate Your Weight</a>
+            </div>
+            <div class="hero-fact-box">
+              <div class="hero-fact-row">
+                <span class="hero-fact-label">Observatory Note</span>
+                <button type="button" class="btn btn-outline btn-sm" data-next-fact>Next Fact</button>
+              </div>
+              <p class="hero-fact-text" data-fact-text>
+                Sunlight takes about 8 minutes and 20 seconds to travel from the Sun to Earth.
+              </p>
+            </div>
+          </div>
+
+          <div class="orrery-card" data-orrery aria-label="Interactive orbital model of the Solar System">
+            <div class="orrery-stage">
+              <!-- Observatory degree dial bezel -->
+              <svg class="orrery-bezel" viewBox="0 0 500 500" aria-hidden="true">
+                <circle cx="250" cy="250" r="244" fill="none" stroke="rgba(229,169,60,0.22)" stroke-width="1" />
+                <line x1="250" y1="6" x2="250" y2="20" stroke="rgba(229,169,60,0.45)" stroke-width="1" />
+                <line x1="250" y1="480" x2="250" y2="494" stroke="rgba(229,169,60,0.45)" stroke-width="1" />
+                <line x1="6" y1="250" x2="20" y2="250" stroke="rgba(229,169,60,0.45)" stroke-width="1" />
+                <line x1="480" y1="250" x2="494" y2="250" stroke="rgba(229,169,60,0.45)" stroke-width="1" />
+                <text x="250" y="31" text-anchor="middle" fill="rgba(205,223,245,0.45)" font-size="9">0°</text>
+                <text x="470" y="253" text-anchor="end" fill="rgba(205,223,245,0.45)" font-size="9">90°</text>
+                <text x="250" y="476" text-anchor="middle" fill="rgba(205,223,245,0.45)" font-size="9">180°</text>
+                <text x="30" y="253" text-anchor="start" fill="rgba(205,223,245,0.45)" font-size="9">270°</text>
+              </svg>
+
+              <div class="orrery-system">
+                <button type="button" class="orrery-sun" data-select-body="sun" aria-label="Select the Sun"></button>
+
+                <div class="orbit-ring orbit-mercury" data-ring-id="mercury">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="mercury" aria-label="Select Mercury">
+                        <span class="planet-dot dot-mercury"></span>
+                        <span class="orbit-label">Mercury</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-venus" data-ring-id="venus">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="venus" aria-label="Select Venus">
+                        <span class="planet-dot dot-venus"></span>
+                        <span class="orbit-label">Venus</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-earth" data-ring-id="earth">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="earth" aria-label="Select Earth">
+                        <span class="planet-dot dot-earth"></span>
+                        <span class="orbit-label">Earth</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-mars" data-ring-id="mars">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="mars" aria-label="Select Mars">
+                        <span class="planet-dot dot-mars"></span>
+                        <span class="orbit-label">Mars</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-jupiter" data-ring-id="jupiter">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="jupiter" aria-label="Select Jupiter">
+                        <span class="planet-dot dot-jupiter"></span>
+                        <span class="orbit-label">Jupiter</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-saturn" data-ring-id="saturn">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="saturn" aria-label="Select Saturn">
+                        <span class="planet-dot dot-saturn"></span>
+                        <span class="orbit-label">Saturn</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-uranus" data-ring-id="uranus">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="uranus" aria-label="Select Uranus">
+                        <span class="planet-dot dot-uranus"></span>
+                        <span class="orbit-label">Uranus</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="orbit-ring orbit-neptune" data-ring-id="neptune">
+                  <div class="orbit-anchor">
+                    <div class="orbit-node-counter">
+                      <button type="button" class="orbit-planet-btn" data-select-body="neptune" aria-label="Select Neptune">
+                        <span class="planet-dot dot-neptune"></span>
+                        <span class="orbit-label">Neptune</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="orrery-controls">
+              <div class="orrery-control-group">
+                <button type="button" class="sky-btn" data-orrery-pause aria-pressed="false">Pause</button>
+                <button type="button" class="sky-btn" data-orrery-labels aria-pressed="false">Show Labels</button>
+              </div>
+              <div class="orrery-control-group" role="group" aria-label="Orbit speed">
+                <button type="button" class="sky-btn is-active" data-orrery-speed="1" aria-pressed="true">1×</button>
+                <button type="button" class="sky-btn" data-orrery-speed="3" aria-pressed="false">3×</button>
+                <button type="button" class="sky-btn" data-orrery-speed="6" aria-pressed="false">6×</button>
+              </div>
+            </div>
+
+            <div class="orrery-readout" aria-live="polite">
+              <div>
+                <div class="orrery-readout-name" data-readout-name>Earth</div>
+                <div class="orrery-readout-stats" data-readout-stats>Rocky Inner · 149.6 million km · Year: 365.25 days · Gravity: 1.00× Earth</div>
+              </div>
+              <a class="orrery-readout-link" href="calculator.html?planet=earth" data-readout-link>Weight on Earth →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" aria-label="Solar System quick numbers">
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <div class="stat-value">8</div>
+            <div class="stat-label">Major Planets</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Central Star (The Sun)</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">4.5B km</div>
+            <div class="stat-label">Distance to Neptune</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">8m 20s</div>
+            <div class="stat-label">Sunlight Travel to Earth</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split-feature">
+          <div>
+            <div class="media-frame">
+              <img src="images/observatory-dome.jpg" alt="Inside a classic brass telescope observatory dome opening to the starry night sky" referrerpolicy="no-referrer" />
+            </div>
+            <p class="media-caption">Plate 01 · The observatory dome looking out toward our neighboring worlds.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:16px;">
+            <span class="eyebrow">How to Explore</span>
+            <h2>Built like a classroom observatory wall chart.</h2>
+            <p class="lead">
+              Notice how the four rocky inner planets orbit quickly near the Sun, while Jupiter, Saturn, Uranus, and Neptune take much longer paths farther out. You can pause the rings anytime to read a planet's details or compare how strongly each world pulls on you.
+            </p>
+            <div class="meta-line">
+              <span>Interactive Orbital Dial</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>Relative Planet Sizes</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>Live Gravity Math</span>
+            </div>
+            <div class="hero-actions">
+              <a href="about.html" class="btn btn-outline">Meet the Project Creators</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-ruled">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Start Your Journey</span>
+              <h2>Three stations to visit</h2>
+              <p>Move between the planet field guide, the gravity calculator, and the classroom quiz at your own pace.</p>
+            </div>
+          </div>
+
+          <div class="journey-grid">
+            <article class="journey-card">
+              <div class="journey-card-media">
+                <img src="images/solar-system.jpg" alt="The Sun and eight planets arranged along thin brass orbital arcs" referrerpolicy="no-referrer" />
+              </div>
+              <div class="journey-card-body">
+                <div class="meta-line"><span>Station 1</span><span class="meta-sep" aria-hidden="true">·</span><span>Field Guide</span></div>
+                <h3>Planet Atlas</h3>
+                <p>Compare all eight planets side by side, filter by rocky or giant worlds, and open detailed observation sheets.</p>
+                <a class="journey-card-link" href="planets.html">Open Planet Atlas →</a>
+              </div>
+            </article>
+
+            <article class="journey-card">
+              <div class="journey-card-media">
+                <img src="images/moon-gravity.jpg" alt="A young astronaut hopping lightly across the cratered surface of the Moon beneath Earth" referrerpolicy="no-referrer" />
+              </div>
+              <div class="journey-card-body">
+                <div class="meta-line"><span>Station 2</span><span class="meta-sep" aria-hidden="true">·</span><span>Interactive Tool</span></div>
+                <h3>Weight on Planets</h3>
+                <p>Enter your Earth weight in kilograms or pounds to see how heavy you feel and how high you could jump on every world.</p>
+                <a class="journey-card-link" href="calculator.html">Launch Calculator →</a>
+              </div>
+            </article>
+
+            <article class="journey-card">
+              <div class="journey-card-media">
+                <img src="images/gas-giants.jpg" alt="Model study of Jupiter, Saturn, Uranus, and Neptune mounted on an observatory stand" referrerpolicy="no-referrer" />
+              </div>
+              <div class="journey-card-body">
+                <div class="meta-line"><span>Station 3</span><span class="meta-sep" aria-hidden="true">·</span><span>Credits &amp; Quiz</span></div>
+                <h3>About &amp; Mini-Quiz</h3>
+                <p>Try a five-question space quiz, check our exact planetary reference table, and see classroom activity ideas.</p>
+                <a class="journey-card-link" href="about.html">Visit About &amp; Quiz →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits-band" aria-label="Project credits">
+          <div class="footer-credit-item">CMR School, Kundapally</div>
+          <div class="footer-credit-divider" aria-hidden="true"></div>
+          <div class="footer-credit-item"><span>Powered by <a href="https://oroindia.com" rel="noopener noreferrer">Oroindia.com</a></span></div>
+        </div>
+        <div class="footer-bottom">
+          <div>Solar System Explorer for Kids</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="planets.html">Planets</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

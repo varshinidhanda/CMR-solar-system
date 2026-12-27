@@ -1,0 +1,11 @@
+{
+  "name": "solar-system-explorer-static",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "build": "rm -rf dist && mkdir -p dist && cp index.html planets.html calculator.html about.html style.css script.js dist/ && cp -r images dist/",
+    "lint": "test -f index.html && test -f planets.html && test -f calculator.html && test -f about.html && test -f style.css && test -f script.js"
+  }
+}

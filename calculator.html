@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weight-on-Planets Calculator — Solar System Explorer for Kids</title>
+    <meta name="description" content="Find out how much you would weigh and how high you could jump on every planet in our Solar System." />
+    <meta property="og:title" content="Weight-on-Planets Calculator — Solar System Explorer for Kids" />
+    <meta property="og:description" content="Interactive gravity calculator in kilograms and pounds for curious young explorers." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">Solar System Explorer</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="planets.html" class="nav-link">Planets</a>
+          <a href="calculator.html" class="nav-link is-active" aria-current="page">Calculator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-action">
+          <a href="planets.html" class="btn btn-primary btn-sm">Browse Planets</a>
+        </div>
+        <button type="button" class="mobile-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav-panel" data-mobile-nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+          <li><a href="planets.html" class="mobile-nav-link">Planets</a></li>
+          <li><a href="calculator.html" class="mobile-nav-link is-active" aria-current="page">Weight Calculator</a></li>
+          <li><a href="about.html" class="mobile-nav-link">About &amp; Credits</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="page-intro">
+        <div class="container">
+          <span class="eyebrow">Gravity Lab</span>
+          <h1>Weight-on-Planets Calculator</h1>
+          <p class="lead">
+            Gravity pulls differently on every world. Enter a weight on Earth below to see the matching scale reading across our Solar System—plus how high a 50 cm Earth jump would carry you!
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container calc-layout">
+          <aside class="calc-panel" aria-label="Calculator controls">
+            <div>
+              <label class="field-label" for="earth-weight-input">Your weight on Earth</label>
+              <div class="weight-input-row">
+                <input id="earth-weight-input" type="number" class="weight-number" data-weight-input min="0" max="2000" step="0.5" value="30" />
+                <div class="segmented-group" role="group" aria-label="Weight unit">
+                  <button type="button" class="seg-btn is-active" data-unit-btn="kg" aria-pressed="true">kg</button>
+                  <button type="button" class="seg-btn" data-unit-btn="lb" aria-pressed="false">lb</button>
+                </div>
+              </div>
+              <label for="earth-weight-slider" class="sr-only">Slide to adjust Earth weight</label>
+              <input id="earth-weight-slider" type="range" class="weight-slider" data-weight-slider min="1" max="150" step="1" value="30" />
+              <div class="slider-scale">
+                <span>1</span>
+                <span data-slider-mid>75 kg</span>
+                <span data-slider-max>150 kg</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Quick examples</span>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-preset-kg="4">House Cat (4 kg)</button>
+                <button type="button" class="preset-btn" data-preset-kg="6">School Bag (6 kg)</button>
+                <button type="button" class="preset-btn" data-preset-kg="30">Kid (30 kg)</button>
+                <button type="button" class="preset-btn" data-preset-kg="80">Astronaut (80 kg)</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="checkbox-row">
+                <input type="checkbox" data-include-bonus checked />
+                <span>Include The Moon &amp; Pluto (dwarf planet)</span>
+              </label>
+            </div>
+
+            <div class="science-note">
+              <p><strong>Mass vs. Weight:</strong> Your <em>mass</em> (what you are made of) stays the exact same everywhere in space. Your <em>weight</em> changes because bigger or denser planets pull harder with gravity.</p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="calc-summary-banner" aria-live="polite">
+              <div>
+                <div class="calc-summary-label">Lightest Pull</div>
+                <div class="calc-summary-value" data-summary-lightest>Pluto · 1.89 kg</div>
+                <div class="calc-summary-note">You would feel super bouncy here</div>
+              </div>
+              <div>
+                <div class="calc-summary-label">Heaviest Pull</div>
+                <div class="calc-summary-value" data-summary-heaviest>Jupiter · 70.92 kg</div>
+                <div class="calc-summary-note">More than double Earth gravity</div>
+              </div>
+              <div>
+                <div class="calc-summary-label">50 cm Hop on Mars</div>
+                <div class="calc-summary-value" data-summary-jump>1.33 m high</div>
+                <div class="calc-summary-note">Over two and a half times higher!</div>
+              </div>
+            </div>
+
+            <div class="weight-grid" data-weight-grid></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-ruled">
+        <div class="container split-feature">
+          <div>
+            <div class="media-frame media-frame-4x3">
+              <img src="images/moon-gravity.jpg" alt="A young astronaut hopping comfortably above craters on the Moon with Earth visible in the sky" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+            <span class="eyebrow">Try This Experiment</span>
+            <h2>Why did astronauts bounce on the Moon?</h2>
+            <p class="lead">
+              The Moon has only about one-sixth (0.165×) of Earth's gravity. That means a heavy spacesuit and backpack that feel exhausting on Earth feel light enough on the Moon to hop across craters with every step.
+            </p>
+            <p style="color:var(--ink-secondary);font-size:0.9375rem;">
+              Formula used in this calculator: <strong class="tabular">Planet Weight = Earth Weight × Surface Gravity Ratio</strong>.
+            </p>
+            <div class="hero-actions">
+              <a href="about.html#reference-data" class="btn btn-outline">View Gravity Table</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits-band" aria-label="Project credits">
+          <div class="footer-credit-item">CMR School, Kundapally</div>
+          <div class="footer-credit-divider" aria-hidden="true"></div>
+          <div class="footer-credit-item"><span>Powered by <a href="https://oroindia.com" rel="noopener noreferrer">Oroindia.com</a></span></div>
+        </div>
+        <div class="footer-bottom">
+          <div>Solar System Explorer for Kids</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="planets.html">Planets</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

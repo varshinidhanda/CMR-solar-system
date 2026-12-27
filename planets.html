@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planet Atlas — Solar System Explorer for Kids</title>
+    <meta name="description" content="Explore all eight planets with a relative size comparison bar, filters, and detailed observation sheets." />
+    <meta property="og:title" content="Planet Atlas — Solar System Explorer for Kids" />
+    <meta property="og:description" content="Filter rocky worlds, gas giants, and ice giants in our crisp Solar System field guide." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark">Solar System Explorer</a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="planets.html" class="nav-link is-active" aria-current="page">Planets</a>
+          <a href="calculator.html" class="nav-link">Calculator</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+        <div class="header-action">
+          <a href="calculator.html" class="btn btn-brass btn-sm">Weight Calculator</a>
+        </div>
+        <button type="button" class="mobile-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav-panel" data-mobile-nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+          <li><a href="planets.html" class="mobile-nav-link is-active" aria-current="page">Planets</a></li>
+          <li><a href="calculator.html" class="mobile-nav-link">Weight Calculator</a></li>
+          <li><a href="about.html" class="mobile-nav-link">About &amp; Credits</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="page-intro">
+        <div class="container">
+          <span class="eyebrow">Observatory Field Guide</span>
+          <h1>The Eight Planets</h1>
+          <p class="lead">
+            From tiny, fast-moving Mercury to windy, distant Neptune. Click any planet in the size chart or atlas below to open its full observation sheet.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="scale-plate" aria-label="Relative planet diameter comparison">
+            <div class="scale-plate-head">
+              <h2>Relative Planet Sizes (To Approximate Scale)</h2>
+              <p>Distances are compressed so all eight worlds fit together on one plate.</p>
+            </div>
+            <div class="scale-row" data-scale-row></div>
+          </div>
+
+          <div class="atlas-toolbar">
+            <div class="segmented-group" role="group" aria-label="Filter planets by type">
+              <button type="button" class="seg-btn is-active" data-filter="all" aria-pressed="true">All Worlds</button>
+              <button type="button" class="seg-btn" data-filter="rocky" aria-pressed="false">Rocky Inner</button>
+              <button type="button" class="seg-btn" data-filter="gas" aria-pressed="false">Gas Giants</button>
+              <button type="button" class="seg-btn" data-filter="ice" aria-pressed="false">Ice Giants</button>
+            </div>
+
+            <div class="sort-control">
+              <span data-planet-count>Showing 8 planets</span>
+              <label for="sort-planets" class="sr-only">Sort planets</label>
+              <select id="sort-planets" class="sort-select" data-sort>
+                <option value="order">Sort: Distance from Sun</option>
+                <option value="diameter">Sort: Largest First</option>
+                <option value="day">Sort: Shortest Day</option>
+                <option value="moons">Sort: Most Moons</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="planet-grid" data-planet-grid></div>
+        </div>
+      </section>
+
+      <section class="section section-ruled">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header-copy">
+              <span class="eyebrow">Study Plates</span>
+              <h2>Two families of worlds</h2>
+              <p>Astronomers group our eight planets into compact rocky worlds close to the Sun and much larger giant worlds farther away.</p>
+            </div>
+          </div>
+
+          <div class="split-feature">
+            <figure style="margin:0;">
+              <div class="media-frame media-frame-4x3">
+                <img src="images/rocky-planets.jpg" alt="Study plate of the four rocky inner planets: Mercury, Venus, Earth, and Mars" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="media-caption">Plate 02 · Rocky Inner Worlds — Mercury, Venus, Earth, and Mars have solid rock surfaces you could stand on.</figcaption>
+            </figure>
+            <figure style="margin:0;">
+              <div class="media-frame media-frame-4x3">
+                <img src="images/gas-giants.jpg" alt="Study plate of the four outer giant planets: Jupiter, Saturn, Uranus, and Neptune" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="media-caption">Plate 03 · Outer Giant Worlds — Jupiter, Saturn, Uranus, and Neptune are huge globes of gas and ice surrounded by ring systems and many moons.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Planet Observation Sheet Modal -->
+    <div class="modal-backdrop" data-planet-modal hidden role="dialog" aria-modal="true" aria-labelledby="modal-planet-title">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div class="modal-head-left">
+            <span class="globe globe-earth" data-modal-globe aria-hidden="true"></span>
+            <div>
+              <h2 id="modal-planet-title" class="modal-title" data-modal-title>Earth</h2>
+              <p class="modal-subtitle" data-modal-subtitle>Rocky Inner · Planet 3 from the Sun</p>
+            </div>
+          </div>
+          <button type="button" class="modal-close" data-modal-close aria-label="Close observation sheet">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="lead" data-modal-summary></p>
+          <div class="modal-spec-grid" data-modal-specs></div>
+          <div>
+            <div class="modal-spec-label">Atmosphere</div>
+            <p style="margin-top:4px;color:var(--ink-secondary);font-size:0.9375rem;" data-modal-atmosphere></p>
+          </div>
+          <div class="modal-fun-fact">
+            <strong>Observatory Fact:</strong> <span data-modal-fact></span>
+          </div>
+          <div class="modal-actions">
+            <a href="calculator.html" class="btn btn-brass" data-modal-calc-link>Calculate Weight</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credits-band" aria-label="Project credits">
+          <div class="footer-credit-item">CMR School, Kundapally</div>
+          <div class="footer-credit-divider" aria-hidden="true"></div>
+          <div class="footer-credit-item"><span>Powered by <a href="https://oroindia.com" rel="noopener noreferrer">Oroindia.com</a></span></div>
+        </div>
+        <div class="footer-bottom">
+          <div>Solar System Explorer for Kids</div>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="planets.html">Planets</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
